@@ -1,10 +1,10 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { extractVideoId } from '@/lib/youtube-utils'
-import { formatElapsed, formatDuration, formatViews, formatUploadDate } from '@/lib/formatters'
+import { formatElapsed, formatDuration, formatViews, formatUploadDate, formatCount } from '@/lib/formatters'
 
 interface Video {
   id: string
@@ -13,8 +13,18 @@ interface Video {
   thumbnail: string
   duration: number | null
   viewCount: number | null
+  likeCount: number | null
   uploadDate: string | null
   channel: string
+}
+
+const SUMMARY_POLL_MS = 5000
+
+const SUMMARY_BADGE: Record<string, string> = {
+  saved: '✓ Saved',
+  processing: '⏳ Summarizing',
+  queued: '⏳ Queued',
+  failed: '⚠ Failed',
 }
 
 interface ChannelData {
@@ -44,6 +54,7 @@ export default function YouTubeSummarizer() {
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0)
   const [autoTts, setAutoTts] = useState(true)
   const [feedOpen, setFeedOpen] = useState(false)
+  const [summaryStatus, setSummaryStatus] = useState<Record<string, string>>({})
   const summaryRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
   const startTimeRef = useRef(0)
@@ -96,6 +107,37 @@ export default function YouTubeSummarizer() {
       .catch(() => {})
       .finally(() => setFeedLoading(false))
   }, [])
+
+  const feedIds = useMemo(
+    () => channels.flatMap((ch) => ch.videos.map((v) => v.id)),
+    [channels],
+  )
+
+  // Summarize every feed video that is not saved yet (server skips the saved ones)
+  useEffect(() => {
+    if (feedIds.length === 0) return
+    fetch('/api/prefetch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: feedIds }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data && setSummaryStatus(data))
+      .catch(() => {})
+  }, [feedIds])
+
+  // Poll while anything is still queued or processing
+  useEffect(() => {
+    const pending = feedIds.some((id) => ['queued', 'processing'].includes(summaryStatus[id]))
+    if (!pending) return
+    const timer = setTimeout(() => {
+      fetch(`/api/prefetch?ids=${feedIds.join(',')}`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => data && setSummaryStatus(data))
+        .catch(() => {})
+    }, SUMMARY_POLL_MS)
+    return () => clearTimeout(timer)
+  }, [summaryStatus, feedIds])
 
   const handleSubmit = useCallback(async () => {
     const vid = extractVideoId(url)
@@ -192,6 +234,7 @@ export default function YouTubeSummarizer() {
                   break
                 }
                 case 'tts_done':
+                  if (data.total === 0) setTtsState('idle')
                   setTtsProgress((prev) =>
                     prev ? { ...prev, total: data.total } : null,
                   )
@@ -323,7 +366,7 @@ export default function YouTubeSummarizer() {
       const res = await fetch('/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: summary, stream: true }),
+        body: JSON.stringify({ text: summary, stream: true, videoId: lastSubmittedId.current }),
         signal: ttsAbortRef.current.signal,
       })
 
@@ -542,16 +585,14 @@ export default function YouTubeSummarizer() {
                                   {video.title}
                                 </p>
                                 <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11px] text-foreground/35">
-                                  {video.viewCount != null && (
-                                    <span>{formatViews(video.viewCount)}</span>
-                                  )}
-                                  {video.viewCount != null &&
-                                    video.uploadDate && <span>·</span>}
-                                  {video.uploadDate && (
-                                    <span>
-                                      {formatUploadDate(video.uploadDate)}
-                                    </span>
-                                  )}
+                                  {[
+                                    SUMMARY_BADGE[summaryStatus[video.id]],
+                                    formatViews(video.viewCount),
+                                    video.likeCount != null && `👍 ${formatCount(video.likeCount)}`,
+                                    formatUploadDate(video.uploadDate),
+                                  ]
+                                    .filter(Boolean)
+                                    .join(' · ')}
                                 </div>
                               </div>
                             </button>

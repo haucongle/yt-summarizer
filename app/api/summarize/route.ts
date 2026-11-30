@@ -6,6 +6,8 @@ import { MODELS, TOKENS } from '@/lib/constants'
 import { extractTtsChunk, stripMarkdown } from '@/lib/tts-utils'
 import { fetchTranscript, SUMMARIZE_INSTRUCTION } from '@/lib/summarize'
 import { error as logError } from '@/lib/logger'
+import { saveSummary, saveAudio, getSavedSummary, getSavedAudio } from '@/lib/storage'
+import { waitForProcessing } from '@/lib/prefetch'
 
 export const maxDuration = 300
 
@@ -32,6 +34,25 @@ export async function POST(req: NextRequest) {
 
   ;(async () => {
     try {
+      const running = waitForProcessing(videoId)
+      if (running) {
+        await send({ type: 'status', message: 'Already being summarized in the background, waiting...' })
+        await running
+      }
+
+      // Already fetched before: serve the saved files instead of calling OpenAI again
+      const saved = await getSavedSummary(videoId)
+      if (saved) {
+        await send({ type: 'content', text: saved })
+        await send({ type: 'done' })
+        if (enableTts) {
+          const audio = await getSavedAudio(videoId)
+          if (audio) await send({ type: 'audio', chunk: audio.toString('base64'), index: 0, total: 1 })
+          await send({ type: 'tts_done', total: audio ? 1 : 0 })
+        }
+        return
+      }
+
       const transcript = await fetchTranscript(videoId, openai, async (msg) => {
         await send({ type: 'status', message: msg })
       })
@@ -53,6 +74,7 @@ export async function POST(req: NextRequest) {
       })
 
       let ttsBuffer = ''
+      let fullSummary = ''
       const ttsResults: Promise<ArrayBuffer | null>[] = []
       let ttsSendIndex = 0
       let ttsFinalized = false
@@ -83,6 +105,7 @@ export async function POST(req: NextRequest) {
 
       for await (const event of stream) {
         if (event.type === 'response.output_text.delta') {
+          fullSummary += event.delta
           await send({ type: 'content', text: event.delta })
 
           if (enableTts) {
@@ -104,6 +127,7 @@ export async function POST(req: NextRequest) {
       }
 
       await send({ type: 'done' })
+      await saveSummary(videoId, fullSummary)
 
       if (enableTts) {
         const remaining = stripMarkdown(ttsBuffer.trim())
@@ -118,6 +142,10 @@ export async function POST(req: NextRequest) {
         ttsFinalized = true
         if (ttsDrainer) {
           await ttsDrainer
+          await saveAudio(
+            videoId,
+            (await Promise.all(ttsResults)).filter((b): b is ArrayBuffer => b !== null),
+          )
           await send({ type: 'tts_done', total: ttsResults.length })
         }
       }

@@ -2,6 +2,9 @@ import { NextRequest } from 'next/server'
 import OpenAI from 'openai'
 import { error as logError } from '@/lib/logger'
 import { splitTextIntoChunks } from '@/lib/tts-utils'
+import { synthesizeChunk, synthesizeSpeech } from '@/lib/tts'
+import { extractVideoId } from '@/lib/youtube'
+import { saveAudio } from '@/lib/storage'
 
 export { splitTextIntoChunks }
 
@@ -9,12 +12,7 @@ export const maxDuration = 120
 
 const STREAM_CONCURRENCY = 3
 
-const TTS_MODEL = 'gpt-4o-mini-tts'
-const TTS_VOICE = 'shimmer'
-const TTS_INSTRUCTIONS =
-  'Speak in natural, fluent Vietnamese with correct tones (dấu sắc, huyền, hỏi, ngã, nặng). Use a warm, clear, conversational delivery.'
-
-function createStreamingResponse(chunks: string[], openai: OpenAI) {
+function createStreamingResponse(chunks: string[], openai: OpenAI, videoId: string | null) {
   const encoder = new TextEncoder()
 
   const readable = new ReadableStream({
@@ -25,21 +23,11 @@ function createStreamingResponse(chunks: string[], openai: OpenAI) {
 
       try {
         const pending = new Map<number, Promise<ArrayBuffer>>()
+        const saved: ArrayBuffer[] = []
 
         const enqueue = (i: number) => {
           if (i >= chunks.length || pending.has(i)) return
-          pending.set(
-            i,
-            openai.audio.speech
-              .create({
-                model: TTS_MODEL,
-                voice: TTS_VOICE,
-                input: chunks[i],
-                instructions: TTS_INSTRUCTIONS,
-                response_format: 'mp3',
-              })
-              .then((r) => r.arrayBuffer()),
-          )
+          pending.set(i, synthesizeChunk(openai, chunks[i]))
         }
 
         for (let i = 0; i < Math.min(STREAM_CONCURRENCY, chunks.length); i++) enqueue(i)
@@ -48,11 +36,13 @@ function createStreamingResponse(chunks: string[], openai: OpenAI) {
           const buffer = await pending.get(i)!
           pending.delete(i)
           enqueue(i + STREAM_CONCURRENCY)
+          saved.push(buffer)
 
           const base64 = Buffer.from(buffer).toString('base64')
           send({ type: 'audio', chunk: base64, index: i, total: chunks.length })
         }
 
+        if (videoId) await saveAudio(videoId, saved)
         send({ type: 'done' })
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : 'TTS generation failed'
@@ -73,7 +63,8 @@ function createStreamingResponse(chunks: string[], openai: OpenAI) {
 }
 
 export async function POST(req: NextRequest) {
-  const { text, stream: useStream } = await req.json()
+  const { text, stream: useStream, videoId: rawVideoId } = await req.json()
+  const videoId = typeof rawVideoId === 'string' ? extractVideoId(rawVideoId) : null
 
   if (!text || typeof text !== 'string') {
     return Response.json({ error: 'Text is required' }, { status: 400 })
@@ -91,22 +82,13 @@ export async function POST(req: NextRequest) {
   const chunks = splitTextIntoChunks(text)
 
   if (useStream) {
-    return createStreamingResponse(chunks, openai)
+    return createStreamingResponse(chunks, openai, videoId)
   }
 
   try {
-    const audioBuffers: ArrayBuffer[] = await Promise.all(
-      chunks.map(async (chunk) => {
-        const response = await openai.audio.speech.create({
-          model: TTS_MODEL,
-          voice: TTS_VOICE,
-          input: chunk,
-          instructions: TTS_INSTRUCTIONS,
-          response_format: 'mp3',
-        })
-        return response.arrayBuffer()
-      }),
-    )
+    const audioBuffers = await synthesizeSpeech(openai, text)
+
+    if (videoId) await saveAudio(videoId, audioBuffers)
 
     const totalLength = audioBuffers.reduce((sum, buf) => sum + buf.byteLength, 0)
     const combined = new Uint8Array(totalLength)

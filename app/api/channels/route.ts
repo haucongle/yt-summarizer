@@ -25,6 +25,7 @@ interface VideoEntry {
   thumbnail: string
   duration: number | null
   viewCount: number | null
+  likeCount: number | null
   uploadDate: string | null
   channel: string
 }
@@ -60,31 +61,52 @@ export async function GET() {
     ].join(PATH_SEP),
   }
 
+  const execOpts = { timeout: YT_DLP_TIMEOUT, env, maxBuffer: YT_DLP_MAX_BUFFER }
   const channels = getChannels()
   const results: ChannelData[] = await Promise.all(
     channels.map(async (channel) => {
       try {
         const { stdout } = await execAsync(
-          `yt-dlp --flat-playlist --extractor-args "youtubetab:approximate_date" --playlist-end 5 -j --no-warnings "${channel.url}"`,
-          { timeout: YT_DLP_TIMEOUT, env, maxBuffer: YT_DLP_MAX_BUFFER },
+          `yt-dlp --flat-playlist --extractor-args "youtubetab:approximate_date" --extractor-args "youtube:lang=vi" --playlist-end 5 -j --no-warnings "${channel.url}"`,
+          execOpts,
         )
         const lines = stdout.trim().split('\n').filter(Boolean)
-        return {
-          name: channel.name,
-          videos: lines.map((line) => {
-            const e = JSON.parse(line) as Record<string, unknown>
-            return {
-              id: e.id as string,
-              title: e.title as string,
-              url: `https://www.youtube.com/watch?v=${e.id}`,
-              thumbnail: `https://img.youtube.com/vi/${e.id}/mqdefault.jpg`,
-              duration: (e.duration as number) || null,
-              viewCount: (e.view_count as number) || null,
-              uploadDate: (e.upload_date as string) || null,
-              channel: channel.name,
+        const videos: VideoEntry[] = lines.map((line) => {
+          const e = JSON.parse(line) as Record<string, unknown>
+          return {
+            id: e.id as string,
+            title: e.title as string,
+            url: `https://www.youtube.com/watch?v=${e.id}`,
+            thumbnail: `https://img.youtube.com/vi/${e.id}/mqdefault.jpg`,
+            duration: (e.duration as number) || null,
+            viewCount: (e.view_count as number) || null,
+            likeCount: null,
+            uploadDate: (e.upload_date as string) || null,
+            channel: channel.name,
+          }
+        })
+        // flat-playlist omits views/date/likes; fetch per video in parallel
+        await Promise.all(
+          videos.map(async (v) => {
+            try {
+              const { stdout: out } = await execAsync(
+                `yt-dlp --skip-download -j --no-warnings --extractor-args "youtube:lang=vi" "${v.url}"`,
+                execOpts,
+              )
+              const d = JSON.parse(out) as Record<string, unknown>
+              v.viewCount = (d.view_count as number) ?? v.viewCount
+              v.likeCount = (d.like_count as number) ?? null
+              v.uploadDate = (d.upload_date as string) ?? v.uploadDate
+              v.duration = (d.duration as number) || v.duration
+            } catch (error) {
+              warn('Failed to enrich video metadata', {
+                videoId: v.id,
+                error: error instanceof Error ? error.message : String(error),
+              })
             }
           }),
-        }
+        )
+        return { name: channel.name, videos }
       } catch (error) {
         warn('Failed to fetch channel videos with yt-dlp', {
           channelName: channel.name,

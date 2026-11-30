@@ -19,9 +19,7 @@ export function formatDuration(seconds: number | null): string {
 
 export function formatViews(count: number | null): string {
   if (!count) return ''
-  if (count >= FORMATTING.MILLION) return `${(count / FORMATTING.MILLION).toFixed(FORMATTING.DECIMAL_PLACES)}M views`
-  if (count >= FORMATTING.THOUSAND) return `${(count / FORMATTING.THOUSAND).toFixed(FORMATTING.DECIMAL_PLACES)}K views`
-  return `${count} views`
+  return `${formatCount(count)} views`
 }
 
 export function formatUploadDate(dateStr: string | null): string {
@@ -38,4 +36,10 @@ export function formatUploadDate(dateStr: string | null): string {
   if (diffDays < FORMATTING.DAYS_PER_WEEK) return `${diffDays} days ago`
   if (diffDays < FORMATTING.DAYS_PER_MONTH_APPROX) return `${Math.floor(diffDays / FORMATTING.DAYS_PER_WEEK)} weeks ago`
   return `${d}/${m}/${y}`
+}
+
+export function formatCount(count: number): string {
+  if (count >= FORMATTING.MILLION) return `${(count / FORMATTING.MILLION).toFixed(FORMATTING.DECIMAL_PLACES)}M`
+  if (count >= FORMATTING.THOUSAND) return `${(count / FORMATTING.THOUSAND).toFixed(FORMATTING.DECIMAL_PLACES)}K`
+  return `${count}`
 }
