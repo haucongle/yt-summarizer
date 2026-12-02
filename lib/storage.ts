@@ -107,12 +107,7 @@ export async function getSavedSummary(videoId: string): Promise<string | null> {
 }
 
 export async function isFullySaved(videoId: string): Promise<boolean> {
-  const [summary, audio] = await Promise.all([getSavedSummary(videoId), getSavedAudio(videoId)])
-  return summary !== null && audio !== null
-}
-
-export async function getSavedAudio(videoId: string): Promise<Buffer | null> {
-  return readVideoFile(videoId, 'audio.mp3')
+  return (await getSavedSummary(videoId)) !== null
 }
 
 async function writeVideoFile(videoId: string, fileName: string, data: string | Buffer): Promise<void> {
@@ -130,10 +125,4 @@ async function writeVideoFile(videoId: string, fileName: string, data: string | 
 
 export async function saveSummary(videoId: string, text: string): Promise<void> {
   if (text.trim()) await writeVideoFile(videoId, 'summary.md', text)
-}
-
-export async function saveAudio(videoId: string, buffers: ArrayBuffer[]): Promise<void> {
-  if (buffers.length > 0) {
-    await writeVideoFile(videoId, 'audio.mp3', Buffer.concat(buffers.map((b) => Buffer.from(b))))
-  }
 }

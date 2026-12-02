@@ -3,8 +3,6 @@ import OpenAI from 'openai'
 import { error as logError } from '@/lib/logger'
 import { splitTextIntoChunks } from '@/lib/tts-utils'
 import { synthesizeChunk, synthesizeSpeech } from '@/lib/tts'
-import { extractVideoId } from '@/lib/youtube'
-import { saveAudio } from '@/lib/storage'
 
 export { splitTextIntoChunks }
 
@@ -12,7 +10,7 @@ export const maxDuration = 120
 
 const STREAM_CONCURRENCY = 3
 
-function createStreamingResponse(chunks: string[], openai: OpenAI, videoId: string | null) {
+function createStreamingResponse(chunks: string[], openai: OpenAI) {
   const encoder = new TextEncoder()
 
   const readable = new ReadableStream({
@@ -23,7 +21,6 @@ function createStreamingResponse(chunks: string[], openai: OpenAI, videoId: stri
 
       try {
         const pending = new Map<number, Promise<ArrayBuffer>>()
-        const saved: ArrayBuffer[] = []
 
         const enqueue = (i: number) => {
           if (i >= chunks.length || pending.has(i)) return
@@ -36,13 +33,11 @@ function createStreamingResponse(chunks: string[], openai: OpenAI, videoId: stri
           const buffer = await pending.get(i)!
           pending.delete(i)
           enqueue(i + STREAM_CONCURRENCY)
-          saved.push(buffer)
 
           const base64 = Buffer.from(buffer).toString('base64')
           send({ type: 'audio', chunk: base64, index: i, total: chunks.length })
         }
 
-        if (videoId) await saveAudio(videoId, saved)
         send({ type: 'done' })
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : 'TTS generation failed'
@@ -63,8 +58,7 @@ function createStreamingResponse(chunks: string[], openai: OpenAI, videoId: stri
 }
 
 export async function POST(req: NextRequest) {
-  const { text, stream: useStream, videoId: rawVideoId } = await req.json()
-  const videoId = typeof rawVideoId === 'string' ? extractVideoId(rawVideoId) : null
+  const { text, stream: useStream } = await req.json()
 
   if (!text || typeof text !== 'string') {
     return Response.json({ error: 'Text is required' }, { status: 400 })
@@ -82,13 +76,11 @@ export async function POST(req: NextRequest) {
   const chunks = splitTextIntoChunks(text)
 
   if (useStream) {
-    return createStreamingResponse(chunks, openai, videoId)
+    return createStreamingResponse(chunks, openai)
   }
 
   try {
     const audioBuffers = await synthesizeSpeech(openai, text)
-
-    if (videoId) await saveAudio(videoId, audioBuffers)
 
     const totalLength = audioBuffers.reduce((sum, buf) => sum + buf.byteLength, 0)
     const combined = new Uint8Array(totalLength)

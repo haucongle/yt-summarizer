@@ -1,7 +1,5 @@
-import OpenAI from 'openai'
 import { summarizeVideo } from '@/lib/summarize'
-import { synthesizeSpeech } from '@/lib/tts'
-import { getSavedAudio, getSavedSummary, isFullySaved, saveAudio, saveSummary } from '@/lib/storage'
+import { getSavedSummary, isFullySaved, saveSummary } from '@/lib/storage'
 import { warn } from '@/lib/logger'
 
 const CONCURRENCY = 2
@@ -20,10 +18,6 @@ async function run(videoId: string): Promise<void> {
     if (!summary) {
       summary = (await summarizeVideo(videoId)).summary
       await saveSummary(videoId, summary)
-    }
-    if (!(await getSavedAudio(videoId))) {
-      const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-      await saveAudio(videoId, await synthesizeSpeech(openai, summary))
     }
   } catch (error) {
     failedAt.set(videoId, Date.now())

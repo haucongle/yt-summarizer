@@ -56,3 +56,5 @@ bun.lock
 logs/security/
 
 .claude/
+# generated audio is never stored
+*.mp3

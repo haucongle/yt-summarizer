@@ -6,7 +6,7 @@ import { MODELS, TOKENS } from '@/lib/constants'
 import { extractTtsChunk, stripMarkdown } from '@/lib/tts-utils'
 import { fetchTranscript, SUMMARIZE_INSTRUCTION } from '@/lib/summarize'
 import { error as logError } from '@/lib/logger'
-import { saveSummary, saveAudio, getSavedSummary, getSavedAudio } from '@/lib/storage'
+import { saveSummary, getSavedSummary } from '@/lib/storage'
 import { waitForProcessing } from '@/lib/prefetch'
 
 export const maxDuration = 300
@@ -45,11 +45,8 @@ export async function POST(req: NextRequest) {
       if (saved) {
         await send({ type: 'content', text: saved })
         await send({ type: 'done' })
-        if (enableTts) {
-          const audio = await getSavedAudio(videoId)
-          if (audio) await send({ type: 'audio', chunk: audio.toString('base64'), index: 0, total: 1 })
-          await send({ type: 'tts_done', total: audio ? 1 : 0 })
-        }
+        // Audio is not stored; the client generates it on demand via /api/tts
+        if (enableTts) await send({ type: 'tts_done', total: 0 })
         return
       }
 
@@ -142,10 +139,6 @@ export async function POST(req: NextRequest) {
         ttsFinalized = true
         if (ttsDrainer) {
           await ttsDrainer
-          await saveAudio(
-            videoId,
-            (await Promise.all(ttsResults)).filter((b): b is ArrayBuffer => b !== null),
-          )
           await send({ type: 'tts_done', total: ttsResults.length })
         }
       }
