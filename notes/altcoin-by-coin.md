@@ -1,6 +1,6 @@
 # Ghi chú altcoin của Lê Duy, tổng hợp theo từng coin
 
-Phạm vi: 7 livestream **25/11, 26/11, 27/11, 28/11, 29/11, 01/12, 02/12/2026** (kênh Lê Duy). Các video "2615–2621" là video ngắn buổi sáng, không soi từng coin nên không đưa vào.
+Phạm vi: 8 livestream **25/11, 26/11, 27/11, 28/11, 29/11, 01/12, 02/12, 03/12/2026** (kênh Lê Duy). Buổi 03/12 chủ yếu nói Telegram/TON, vĩ mô và tư duy, ít soi từng coin. Các video "2615–2622" là video ngắn buổi sáng, không soi từng coin nên không đưa vào.
 
 **Đọc kỹ trước khi dùng:**
 - Nguồn là caption tự động của YouTube. Tên coin hay bị nhận sai, mục nào có **?** là đoán từ cách đọc.
@@ -8,7 +8,7 @@ Phạm vi: 7 livestream **25/11, 26/11, 27/11, 28/11, 29/11, 01/12, 02/12/2026**
 - Đây là ghi chú nghe lại, **không phải khuyến nghị đầu tư**.
 - Thuật ngữ host: **queo** = whale/cá voi vào; **volume tím/cam** = dòng tiền lớn; **vùng bán/bắt** = nơi nhà đầu tư cũ về bờ thì xả; hạng **S/A/B/C/D** = xếp hạng sức mạnh dòng tiền (buổi nào không gán hạng cụ thể thì ghi rõ).
 
-Mục lục: [NEAR](#near) · [HYPE](#hype) · [ZEC](#zec) · [ZAMA](#zama) · [INJ](#inj) · [SKY](#sky) · [ASTER](#aster) · [TRUMP/WLFI/USD1](#trump--wlfi--usd1) · [ETH](#eth) · [SOL](#sol) · [BNB](#bnb) · [JUP](#jup) · [LISTA](#lista) · [MNT](#mnt) · [OB](#ob) · [Backpack](#backpack-token-mới) · [Token sàn](#token-sàn-kcs-okb-bgb) · [Nhóm còn lại](#nhóm-còn-lại)
+Mục lục: [NEAR](#near) · [HYPE](#hype) · [ZEC](#zec) · [ZAMA](#zama) · [INJ](#inj) · [SKY](#sky) · [ASTER](#aster) · [TRUMP/WLFI/USD1](#trump--wlfi--usd1) · [TON/GRAM](#ton--gram) · [ETH](#eth) · [SOL](#sol) · [BNB](#bnb) · [JUP](#jup) · [LISTA](#lista) · [MNT](#mnt) · [OB](#ob) · [Backpack](#backpack-token-mới) · [Token sàn](#token-sàn-kcs-okb-bgb) · [Nhóm còn lại](#nhóm-còn-lại)
 
 ---
 
@@ -70,6 +70,11 @@ Rất không chắc tên (caption ghi "Inf" / "Incentive").
 - **02/12**: TRUMP có nến tím trên 40% tối hôm trước ("W5" có thể là WLFI, ~20%). Host kết luận chỉ là **bơm thanh khoản, không phải cá voi tới**, sau đó đi ngang.
 - **Diễn biến:** từ sập mạnh và bị điều tra (28–29/11) sang nến tím phục hồi nhưng chưa có whale (01–02/12).
 
+## TON / GRAM
+(Caption ghi "TON/GRAM"; tên token sau đổi thương hiệu có thể bị nhận sai.)
+- **03/12** (phần trọng tâm của buổi): tại Blockchain Live 2026 (Dubai), phía Telegram/TON công bố nhiều cập nhật: social feed trong app, AI agent, cloud miễn phí cho developer, dịch tin nhắn 100+ ngôn ngữ, prediction market, staking trên wallet, tăng hiệu năng (mở group nhanh hơn 8 lần). Host cho là Telegram không thiếu user, vấn đề là biến user thành hoạt động kinh tế; prediction market có thể kéo utility cho token.
+  - Nhận định: **tin tốt nhiều nhưng giá chưa phản ánh**, holder sốt ruột. Không có mức giá, không có verdict mua/bán.
+
 ## ETH
 - **25/11**: sức ép dồn lớn nhất lên ETH; vụ "hacker" rút nhiều ETH nên người giữ bị stress. 4 ngày gần nhất toàn nến đỏ, holder-flow nghiêng về bán lỗ.
 - **26/11**: "chưa thoát kiếp nạn", bên bán còn mạnh. ETF flow hôm qua **-68 triệu USD** (BTC **-453 triệu**). Phần chân bên dưới "chất lượng".
@@ -77,12 +82,14 @@ Rất không chắc tên (caption ghi "Inf" / "Incentive").
 - **28/11**: người mua ở vùng **~2006/2007** đang "buông xuôi", panic ở **~1900**. Có cụm cao ở khoảng 16 (có thể **1600**). Với người giữ spot trung bình dưới 1600 thì "gỡ dần dần easy", miễn không đánh future/cross.
 - **29/11**: đi ngang y chang hôm qua, không level.
 - **02/12**: hôm trước có bóng ~10%; hôm nay "nguyên một cầu vòng" các bóng xanh đều, whale mua liền từ đáy lên. Host ngạc nhiên.
-- **Diễn biến:** từ bị bán và stress (25–26/11) sang đi ngang (28–29/11), rồi có whale mua đều (02/12).
+- **03/12**: lướt qua cùng SOL, một số vùng dữ liệu/cột volume đẹp hơn nhưng chưa đủ xác nhận xu hướng. Không có mức giá.
+- **Diễn biến:** từ bị bán và stress (25–26/11) sang đi ngang (28–29/11), rồi có whale mua đều (02/12); 03/12 mới chỉ "đẹp hơn chút, chưa xác nhận".
 
 ## SOL
 - **25/11**: "dễ thở hơn ETH", spot volume đỡ hơn, vẫn có bán lỗ.
 - **27/11**: không thấy tiền vào, đứng yên.
 - **29/11**: cùng ETH "hai cái trụ đi ngang", tích cực nhẹ.
+- **03/12**: lướt cùng ETH, chưa xác nhận xu hướng.
 - Không có mức giá ở ngày nào.
 
 ## BNB
@@ -122,14 +129,14 @@ Mỗi coin chỉ có một buổi nhắc, nên ghi gọn.
 |---|---|---|
 | **UNI** | 26/11, 28/11 | 26/11: từ đợt bị bán chưa quay lại, đi ngang. 28/11: chart có mua có bán, khác WLFI toàn đỏ. |
 | **WLD** | 01/12 | Chưa thấy bóng, chưa đẩy 10%. |
-| **EVAA?** | 01/12, 02/12 | 01/12: queo vào quanh **2.7** (6 cây tím trước đó), hôm sau thêm; host nói "chạt xấu lắm, cẩn thận". 02/12: hôm qua một gậy mạnh, hôm nay đẩy tiếp; low cap pump ngoài kế hoạch. |
+| **EVAA?** | 01/12, 02/12, 03/12 | 03/12 (**?**, caption "Eva"): nằm trong nhóm coin tăng rất mạnh. 01/12: queo vào quanh **2.7** (6 cây tím trước đó), hôm sau thêm; host nói "chạt xấu lắm, cẩn thận". 02/12: hôm qua một gậy mạnh, hôm nay đẩy tiếp; low cap pump ngoài kế hoạch. |
 | **SYRUP** | 26/11, 01/12 | 26/11: "gãy hoài chưa đỡ", yếu, tránh. 01/12: xuất hiện queo (**?**). |
 | **1INCH?** | 01/12 | "Well luôn", có whale. Không level. |
 | **LIGHTER?** | 01/12 | Mạnh hơn con "L" khác, xuất hiện nhiều tín hiệu hơn. |
 | **NIGHT?** | 01/12 | Khung 3 tháng đang ở vùng bán, trong tháng bắt đầu có vùng mua; đang đỡ đúng vùng mua nhiều nhất. |
 | **BE?** | 01/12 | Khung 1 tháng, đỡ đúng vùng bắt đáy nhiều nhất. |
 | **ZRO?** | 27/11, 02/12 | 27/11: "cứng, đã đỡ được tí". 02/12: một bóng siêu to, "6 ngày liên tục bóng xanh"; mô hình giống BTC (dâng rồi dip thêm một nhịp). |
-| **RITUAL** | 02/12 | Low cap mới, làm một cây x5 rồi biến mất, giá khoảng 0.7. Host: rủi ro, "em không chơi". Tránh. |
+| **RITUAL** | 02/12, 03/12 | 02/12: low cap mới, làm một cây x5 rồi biến mất, giá khoảng 0.7. Host: rủi ro, "em không chơi". Tránh. 03/12 (**?**): caption ghi "Ritual / Virtual", nằm trong nhóm coin tăng rất mạnh (11x–13x) dù BTC sideway. |
 | **PUMP** | 27/11 | Pump.fun lại buyback 50%, tích cực nhẹ. |
 | **ENA** | 26/11 | Chưa thấy whale lớn, đứng im. |
 | **AKT** | 26/11 | Giữ giá tốt, đi ngang sát biên, chưa làm giá, chưa có tiền vào. |
@@ -139,7 +146,8 @@ Mỗi coin chỉ có một buổi nhắc, nên ghi gọn.
 | **XMR** | 29/11 | Đã có thông báo delist mà giá không giảm mấy; host nghĩ hàng họ nhà nó cầm hết, "no action rất lâu". |
 | **OLYMPUS?** | 01/12, 02/12 | 01/12: mid cap có whale. 02/12: host nói đây mới là con có queo tới hôm kia. |
 | **PE?** | 25/11 | Nhiều cây volume tím và có queo vào, không gãy về nơi bắt đầu từ tháng 7–8. Verdict: có vẻ đang được gom. |
-| **BTW?** | 02/12 | Một mình kéo ngược lên khi BTC đi ngang, đã tăng "cả trăm lần". Ví dụ về dòng tiền queo. |
+| **BTW?** | 02/12, 03/12 | 02/12: một mình kéo ngược lên khi BTC đi ngang, đã tăng "cả trăm lần". Ví dụ về dòng tiền queo. 03/12: nhắc lại trong nhóm tăng điên, có coin được nói tới ~240x (không rõ coin nào). |
+| **MONAC?** | 03/12 | Caption "Monac", nằm trong nhóm coin tăng rất mạnh. Không có chi tiết. |
 | **ONO?** | 02/12 | Lên bóng to mà không cần queo, "một mình mua", top 100 holder tự làm. Đáng ngờ. |
 
 Chỉ nhắc tên, không bình luận: Chip, Robo, Poloniex, Fest, Lcoin, Link, Ren, Peur, Een, Neo, Euro, Casc, XCN, Vision/VNS, CRV, Aptos, Layer Zero, Morpho, Pendle, LDO, CVX và một số token cổ phiếu/token lạ trong bảng lọc.
@@ -147,6 +155,7 @@ Chỉ nhắc tên, không bình luận: Chip, Robo, Poloniex, Fest, Lcoin, Link,
 ---
 
 ## Điều cần theo dõi tiếp (theo lời host)
+- 03/12: BTC sideway nén biên nhưng vẫn có áp lực bán; chờ Fed (kỳ vọng tăng 0.25%). Tiền đầu cơ chỉ luân chuyển chọn lọc vào một số altcoin; muốn đánh phải nhìn accumulation, whale, volume. Host cảnh báo coin tăng 11x–240x dễ là cái bẫy long/short, đừng tin mù quáng chart/tin trên mạng.
 - 01/12: sáng hôm sau xem bao nhiêu coin **top** xuất hiện whale; poll của host: 48% chọn "10 con".
 - 02/12: host nói không có whale mới vào sau 10h sáng, altcoin chủ yếu chỉ có nến tím rồi đi ngang. Chờ FOMC.
 - Quy tắc host nhắc lại: coin yếu thì chấp nhận nó yếu, đừng giữ vì "yêu coin"; muốn đánh thì chọn coin hạng cao nhiều tiền; đợi coin đẩy 10–15% rồi mới kiểm tra whale trước khi đặt kỳ vọng.
