@@ -1,6 +1,6 @@
 # Ghi chú altcoin của Lê Duy, tổng hợp theo từng coin
 
-Phạm vi: 8 livestream **25/11, 26/11, 27/11, 28/11, 29/11, 01/12, 02/12, 03/12/2026** (kênh Lê Duy). Buổi 03/12 chủ yếu nói Telegram/TON, vĩ mô và tư duy, ít soi từng coin. Các video "2615–2622" là video ngắn buổi sáng, không soi từng coin nên không đưa vào.
+Phạm vi: 9 livestream **25/11, 26/11, 27/11, 28/11, 29/11, 01/12, 02/12, 03/12, 04/12/2026** (kênh Lê Duy). Buổi 03/12 chủ yếu nói Telegram/TON, vĩ mô và tư duy, ít soi từng coin. Buổi 04/12 chủ yếu nói cú capitulation vì nỗi sợ quantum, on-chain và tâm lý; bản tóm tắt chỉ liệt kê tên coin chứ không ghi mức giá. Các video "2615–2624" là video ngắn buổi sáng, không soi từng coin nên không đưa vào.
 
 **Đọc kỹ trước khi dùng:**
 - Nguồn là caption tự động của YouTube. Tên coin hay bị nhận sai, mục nào có **?** là đoán từ cách đọc.
@@ -21,12 +21,14 @@ Mục lục: [NEAR](#near) · [HYPE](#hype) · [ZEC](#zec) · [ZAMA](#zama) · [
   - Kháng cự: từ ~4 bắt đầu gặp vấn đề; **4.3 – 5** (nhất là **4.83 – 5**) là vùng bán lớn nhất lần trước, nhà đầu tư cũ về bờ xả. Giá chạm lại lần 2 thì lực bán đã giảm, và phía trên đã xuất hiện lại lực mua.
   - Nếu lên vùng 4.3–5 mà có cả dàn queo giật liên tục thì đó là dấu hiệu setup ủi tiếp. Host ví vùng này giống Bitcoin.
   - Chưa phải lúc vào: mới chạm một lần là bị bán.
+- **04/12**: nằm trong danh sách coin được điểm qua giữa cú panic. Không có chi tiết.
 - **Diễn biến:** từ "giảm ít, đứng im" (26–27/11) sang "đang dừng ở đáy vùng 3.25, cần vượt 4.3–5" (01/12). Chưa có ghi nhận ngày 02/12.
 
 ## HYPE
 Các mục dưới đây có phần là suy đoán tên ("Hip" trong caption).
 - **27/11**: có tin HYPE bắt đầu vào ETF (tích cực). Về chart, host nói "đợt này xui": whale vừa lên đã bị đè rồi rút. Không có mức giá.
 - **01/12** (**?**): khung tuần thấy bị bán ở **69–70**, vùng bắt/mua **~67**. Qua **70–71** là ổn, hấp được **~82** là "xong" (khung tháng). Vùng bán phía dưới đang giữ yên.
+- **04/12** (**?**): caption ghi "HIP", nằm trong danh sách coin được điểm qua khi BTC sập. Không có chi tiết.
 - **Diễn biến:** 27/11 whale vào rồi rút, 01/12 có vùng giá cụ thể. Ghi chú 01/12 chưa chắc là HYPE.
 
 ## ZEC
@@ -34,6 +36,7 @@ Các mục dưới đây có phần là suy đoán tên ("Hip" trong caption).
 - **26–27/11**: "Z" được nhắc là thả trôi ("thằng em trai thả trôi").
 - **01/12** (**?**): khung tuần có lực mua liên tục quanh **700**, có chỗ **720**. Khung tháng có 2 cây ở **743 và 778**, giá đang đi ngang quanh đó. Khung 3 tháng có bóng trên "dữ lắm". Hàm ý vùng ~700 là vùng đánh, nhưng host không nêu verdict.
 - **29/11**: nhắc "Z đi với cookie ở top 1–2" và Dust (chỉ nêu tên).
+- **04/12** (**?**): "Z" nằm trong danh sách coin được điểm qua. Không có chi tiết.
 
 ## ZAMA
 - **29/11**: thả trôi, không thấy lực, đi chung cookie và Dust. Verdict: yếu.
@@ -51,11 +54,13 @@ Rất không chắc tên (caption ghi "Inf" / "Incentive").
 - **29/11**: "nhịp này có đỡ", volume tím xanh đầy đủ. Verdict nhẹ: ok.
 - **01/12**: có queo (nhiều cây tím ở phần đuôi), đã tăng từ lâu. Host mỉa mai việc hô "SKY VIP lắm, mua hết đi" và dặn nhìn cap/chart trước khi vào.
 - **02/12**: chỉ nhắc qua.
+- **04/12**: nằm trong danh sách coin được điểm qua giữa cú panic. Không có chi tiết.
 - **Diễn biến:** từ yếu/không có tiền (25–27/11) sang bắt đầu có whale (01/12), nhưng host cảnh báo đừng mua theo cảm xúc.
 
 ## ASTER
 - **29/11**: host bực khi bị hỏi "Aster có cá mập không". Kiểm tra thì **không có queo/cá mập**, top 100 chưa cầm đủ. Không vào.
 - **01/12**: nằm top 100, cap khoảng 3.5%. Khung 3 tháng sideway biên hẹp, giá **thấp hơn giá nhiều người mua**. Nhà đầu tư chửi CZ là "scammer" vì nó không chạy. Host dùng làm ví dụ kỳ vọng sai và cảm xúc.
+- **04/12**: chỉ nhắc tên trong danh sách coin được điểm qua. Không có chi tiết.
 - **Diễn biến:** không đổi. Cả hai ngày đều là "không có whale, sideway". Không có mức giá.
 
 ## TRUMP / WLFI / USD1
@@ -83,13 +88,15 @@ Rất không chắc tên (caption ghi "Inf" / "Incentive").
 - **29/11**: đi ngang y chang hôm qua, không level.
 - **02/12**: hôm trước có bóng ~10%; hôm nay "nguyên một cầu vòng" các bóng xanh đều, whale mua liền từ đáy lên. Host ngạc nhiên.
 - **03/12**: lướt qua cùng SOL, một số vùng dữ liệu/cột volume đẹp hơn nhưng chưa đủ xác nhận xu hướng. Không có mức giá.
-- **Diễn biến:** từ bị bán và stress (25–26/11) sang đi ngang (28–29/11), rồi có whale mua đều (02/12); 03/12 mới chỉ "đẹp hơn chút, chưa xác nhận".
+- **04/12**: giữa cú capitulation BTC (-12%), MVRV của ETH xuống âm sâu, tệ hơn BTC; ETH/BTC đang chịu áp lực mạnh. Không có mức giá.
+- **Diễn biến:** từ bị bán và stress (25–26/11) sang đi ngang (28–29/11), rồi có whale mua đều (02/12); 03/12 mới chỉ "đẹp hơn chút, chưa xác nhận"; 04/12 bị cuốn vào đợt panic, chỉ báo on-chain xấu hơn BTC.
 
 ## SOL
 - **25/11**: "dễ thở hơn ETH", spot volume đỡ hơn, vẫn có bán lỗ.
 - **27/11**: không thấy tiền vào, đứng yên.
 - **29/11**: cùng ETH "hai cái trụ đi ngang", tích cực nhẹ.
 - **03/12**: lướt cùng ETH, chưa xác nhận xu hướng.
+- **04/12**: nằm trong danh sách coin được điểm qua. Không có chi tiết.
 - Không có mức giá ở ngày nào.
 
 ## BNB
@@ -115,6 +122,7 @@ Rất không chắc tên (caption ghi "Inf" / "Incentive").
 ## OB
 (Caption ghi "OB", liên quan sàn Bitget.)
 - **29/11**: bị pump từ ~**0.06 lên 19 đô** (~316 lần), 2 cây volume tím khung 4h, người đang short bị thanh lý. Host cho là kéo rồi bán, không tin được. Cuối buổi nhắc "nhảy lên mấy chục lần, 300 lần xong kéo xuống". Không đưa mức vào lệnh.
+- **04/12**: nằm trong danh sách coin được điểm qua. Không có chi tiết.
 
 ## Backpack (token mới)
 (Caption "Bibi / back back / Backpack exchange"; tên và nhiều số liệu chưa chắc.)
@@ -148,13 +156,16 @@ Mỗi coin chỉ có một buổi nhắc, nên ghi gọn.
 | **PE?** | 25/11 | Nhiều cây volume tím và có queo vào, không gãy về nơi bắt đầu từ tháng 7–8. Verdict: có vẻ đang được gom. |
 | **BTW?** | 02/12, 03/12 | 02/12: một mình kéo ngược lên khi BTC đi ngang, đã tăng "cả trăm lần". Ví dụ về dòng tiền queo. 03/12: nhắc lại trong nhóm tăng điên, có coin được nói tới ~240x (không rõ coin nào). |
 | **MONAC?** | 03/12 | Caption "Monac", nằm trong nhóm coin tăng rất mạnh. Không có chi tiết. |
+| **STRK / Starknet** | 04/12 | Được nhắc đầu tiên trong danh sách coin điểm qua giữa cú panic; không có chi tiết (xem thêm 26/11, 02/12 ở trên). |
+| **Quantum-resistant L1?** | 04/12 | Một coin có narrative chống quantum (có thể QNT, caption ghi "QNT / coin liên quan quantum-resistant"). Khi thị trường hoảng vì quantum, dòng tiền đổ vào và giá bật mạnh. Host dùng làm ví dụ: dòng tiền tìm đến câu chuyện hợp bối cảnh. Không có mức giá. |
 | **ONO?** | 02/12 | Lên bóng to mà không cần queo, "một mình mua", top 100 holder tự làm. Đáng ngờ. |
 
-Chỉ nhắc tên, không bình luận: Chip, Robo, Poloniex, Fest, Lcoin, Link, Ren, Peur, Een, Neo, Euro, Casc, XCN, Vision/VNS, CRV, Aptos, Layer Zero, Morpho, Pendle, LDO, CVX và một số token cổ phiếu/token lạ trong bảng lọc.
+Chỉ nhắc tên, không bình luận: SUI, Render, Polygon/Matic, SPX, ENS, Luna (04/12), Chip, Robo, Poloniex, Fest, Lcoin, Link, Ren, Peur, Een, Neo, Euro, Casc, XCN, Vision/VNS, CRV, Aptos, Layer Zero, Morpho, Pendle, LDO, CVX và một số token cổ phiếu/token lạ trong bảng lọc.
 
 ---
 
 ## Điều cần theo dõi tiếp (theo lời host)
+- 04/12: BTC có lúc giảm ~12%, thanh lý hơn 3 tỷ USD, hơn 100.000 BTC dịch chuyển, host gọi là capitulation "ngày đầu tiên" và cần theo dõi các phiên sau. Điểm lạ: altcoin **không sập sâu như kỳ vọng** (bình thường phải -20–30%, coin nhỏ -60–70%), một số coin giữ giá hoặc đi ngược BTC, có whale vào; nhưng "whale vào không có nghĩa giá tăng ngay". Host nhắc đừng ám ảnh bắt đáy, đừng tin tin đồn quantum/ví Satoshi trên mạng; BTCD đi đúng kịch bản, ETH/BTC còn chịu áp lực.
 - 03/12: BTC sideway nén biên nhưng vẫn có áp lực bán; chờ Fed (kỳ vọng tăng 0.25%). Tiền đầu cơ chỉ luân chuyển chọn lọc vào một số altcoin; muốn đánh phải nhìn accumulation, whale, volume. Host cảnh báo coin tăng 11x–240x dễ là cái bẫy long/short, đừng tin mù quáng chart/tin trên mạng.
 - 01/12: sáng hôm sau xem bao nhiêu coin **top** xuất hiện whale; poll của host: 48% chọn "10 con".
 - 02/12: host nói không có whale mới vào sau 10h sáng, altcoin chủ yếu chỉ có nến tím rồi đi ngang. Chờ FOMC.
